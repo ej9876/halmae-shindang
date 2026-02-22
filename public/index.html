@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🏮 영험한 만신 할매 신당 🏮</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap');
+        body { font-family: 'Noto Serif KR', serif; text-align: center; background-color: #050505; margin: 0; padding: 10px; color: #f1d3a1; }
+        #container { max-width: 480px; margin: auto; background: rgba(26, 15, 15, 0.95); padding: 20px; border: 3px double #d4af37; box-shadow: 0 0 30px rgba(230, 57, 70, 0.3); min-height: 95vh; display: flex; flex-direction: column; box-sizing: border-box; }
+        h2 { color: #e63946; text-shadow: 0 0 10px #e63946; margin: 10px 0; }
+        #video-wrap { width: 100%; border: 2px solid #5d4037; border-radius: 10px; overflow: hidden; margin-bottom: 15px; background:#000; }
+        #video-wrap.shrink { width: 150px; margin: 0 auto 20px; transition: 0.5s; }
+        video, canvas { width: 100%; display: block; filter: grayscale(0.2) sepia(0.3); }
+        button { width: 100%; padding: 16px; margin-top: 10px; border-radius: 5px; font-size: 18px; font-weight: bold; cursor: pointer; color: #fff; border: none; box-sizing: border-box; }
+        .btn-snap { background: #003049; border-bottom: 4px solid #001a2c; }
+        .btn-go { background: #d62828; border-bottom: 4px solid #780000; display: none; }
+        #result-container { display: none; flex-direction: column; gap: 20px; margin-top: 10px; }
+        #result-text-area { background: #fdf5e6; color: #222; border-radius: 5px; text-align: left; border: 1px solid #d4af37; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .shaman-text { animation: pulse 1.5s infinite; color: #e63946; text-align:center; padding: 40px 0; }
+        @keyframes pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+        .ad-box { background: #fff; padding: 15px; border-radius: 8px; border: 1px solid #ddd; text-align: center; color: #333; }
+        footer { margin-top: auto; padding-top: 30px; font-size: 11px; color: #887766; }
+        .nav-links { margin-top: 15px; display: flex; justify-content: center; gap: 15px; font-size: 13px; }
+        .nav-links a { color: #f1d3a1; text-decoration: none; border-bottom: 1px solid #555; }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div id="container">
+        <h2>🏮 만신 할매 신당 🏮</h2>
+        <div id="video-wrap"><video id="video" autoplay playsinline muted></video><canvas id="canvas" style="display:none;"></canvas></div>
+        <button id="snap" class="btn-snap">손바닥을 펼치셔</button>
+        <button id="go" class="btn-go">신령님 말씀 듣기</button>
+        
+        <div id="result-container">
+            <div id="capture-area">
+                <div id="result-text-area">
+                    <h3 style="color:#d62828; text-align:center; border-bottom:2px solid #d62828; padding-bottom:10px; margin-top:0;">📜 신통방통 점괘지</h3>
+                    <div id="actual-text" style="white-space: pre-wrap; line-height:1.7; font-weight:bold; font-size:1.05em;"></div>
+                </div>
+            </div>
+
+            <div class="ad-box">
+                <p style="font-size:14px; margin: 0 0 10px 0; font-weight:bold;">👵 할매가 추천하는 오늘의 보물</p>
+                <iframe src="https://coupa.ng/clGgQn" width="120" height="240" frameborder="0" scrolling="no" style="border:none;"></iframe>
+                <p style="font-size:10px; color:#888; margin-top:10px;">이 포스팅은 쿠팡 파트너스 활동의 일환으로 수수료를 제공받습니다.</p>
+            </div>
+            
+            <button onclick="location.reload()" style="background:none; color:#888; font-size:14px; text-decoration:underline;">처음으로 돌아가기</button>
+        </div>
+
+        <div class="nav-links">
+            <a href="/about">손금이란?</a>
+            <a href="/tech">AI 분석 기술</a>
+        </div>
+        <footer><p>&copy; 2026 EJ. All Rights Reserved.</p></footer>
+    </div>
+
+    <script>
+        const v = document.getElementById('video'), c = document.getElementById('canvas'), s = document.getElementById('snap'), g = document.getElementById('go'), rc = document.getElementById('result-container'), at = document.getElementById('actual-text'), vw = document.getElementById('video-wrap');
+        
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(m => { v.srcObject = m; });
+        
+        s.onclick = () => {
+            if (s.innerText.includes("다시 찍기")) {
+                v.style.display = 'block'; c.style.display = 'none'; g.style.display = 'none';
+                s.innerText = "손바닥을 펼치셔"; return;
+            }
+            const ctx = c.getContext('2d');
+            c.width = v.videoWidth; c.height = v.videoHeight;
+            ctx.drawImage(v, 0, 0);
+            v.style.display = 'none'; c.style.display = 'block'; 
+            s.innerText = "🔄 다시 찍기"; g.style.display = 'block';
+        };
+
+        g.onclick = async () => {
+            g.style.display = 'none'; s.style.display = 'none'; 
+            rc.style.display = 'flex';
+            at.innerHTML = "<div class='shaman-text'><h3>🕯️ 조용... 방울 소리가 들린다...</h3></div>";
+            
+            const img = c.toDataURL('image/jpeg', 0.1).split(',')[1]; 
+            try {
+                // Cloudflare Pages Functions API 경로 호출
+                const res = await fetch('/api/analyze', { 
+                    method: 'POST', 
+                    body: JSON.stringify({ image: img, lang: 'ko' }) 
+                });
+                const d = await res.json();
+                if (d.text) {
+                    vw.classList.add('shrink');
+                    at.innerText = d.text;
+                } else { at.innerText = d.error; }
+            } catch(e) { at.innerText = "에러: " + e.message; }
+        };
+    </script>
+</body>
+</html>
